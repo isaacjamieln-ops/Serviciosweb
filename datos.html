@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Obtener Datos</title>
+    <h1>Obtendremos datos de personajes de Dragon Ball</h1>
+</head>
+
+<body onload="escribirDatos()">
+    <select id="personajeSelect">
+        <option value="">Seleccione un personaje de dragon Ball</option>
+    </select>
+    <script>
+    async function obtenerDatos() {
+        const response  = await fetch("https://dragonball-api.com/api/characters/17");
+        const personaje = await response.json();
+        return personaje;
+    }
+
+    async function escribirDatos() {
+        const personaje = await obtenerDatos();
+        const personajeSelect = document.getElementById("personajeSelect");
+
+        const option = document.createElement("option");
+        option.value = personaje.id;
+        option.textContent = personaje.name;
+
+        personajeSelect.appendChild(option);
+    }
+</script>
+
+</body>
+</html>
